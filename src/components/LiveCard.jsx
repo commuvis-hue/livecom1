@@ -1,46 +1,35 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { formatViewers, won, discountRate } from '../data/lives.js'
+import Media from './Media.jsx'
 
-// 화면에 보이면 자동 재생(음소거), 벗어나면 정지
-function useAutoplayInView(ref) {
+// 화면에 60% 이상 보이면 true (자동 재생용)
+function useInView(ref) {
+  const [inView, setInView] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio > 0.6) {
-          el.play().catch(() => {})
-        } else {
-          el.pause()
-        }
-      },
+      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio > 0.6),
       { threshold: [0, 0.6, 1] }
     )
     io.observe(el)
     return () => io.disconnect()
   }, [ref])
+  return inView
 }
 
 export default function LiveCard({ live }) {
-  const videoRef = useRef(null)
+  const mediaBoxRef = useRef(null)
   const navigate = useNavigate()
-  useAutoplayInView(videoRef)
+  const inView = useInView(mediaBoxRef)
   const p = live.products[0]
   const isLive = live.status === 'live'
 
   return (
     <article className="live-card" onClick={() => navigate(`/live/${live.id}`)}>
-      <div className="live-card__media">
-        <video
-          ref={videoRef}
-          src={live.video}
-          poster={live.poster}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
+      <div className="live-card__media" ref={mediaBoxRef}>
+        <Media src={live.video} youtube={live.youtube} poster={live.poster} active={inView} />
         <div className="live-card__badges">
           {isLive ? (
             <>

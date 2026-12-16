@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getLive, formatViewers, won, discountRate } from '../data/lives.js'
+import Media from '../components/Media.jsx'
 
 const NICKS = ['겨울나기', 'shop_lover', '초코우유', '알뜰맘', 'jun***', '하루하루', '득템요정', 'mint22', '오늘도장보기', '라방러']
 const MSGS = [
@@ -72,16 +73,17 @@ export default function LivePlayer() {
   }
 
   const togglePlay = () => {
-    const v = videoRef.current
-    if (!v) return
-    if (v.paused) { v.play().catch(() => {}); setPaused(false) } else { v.pause(); setPaused(true) }
+    const m = videoRef.current
+    if (!m) return
+    if (paused) m.play(); else m.pause()
+    setPaused(!paused)
   }
 
   const toggleMute = (e) => {
     e.stopPropagation()
-    const v = videoRef.current
-    v.muted = !v.muted
-    setMuted(v.muted)
+    const next = !muted
+    videoRef.current?.setMuted(next)
+    setMuted(next)
   }
 
   const send = (e) => {
@@ -104,15 +106,13 @@ export default function LivePlayer() {
 
   return (
     <div className="player">
-      <video
+      <Media
         ref={videoRef}
         className="player__video"
         src={live.video}
+        youtube={live.youtube}
         poster={live.poster}
-        autoPlay
-        muted
-        loop
-        playsInline
+        active
         onClick={togglePlay}
       />
       <div className="player__shade" />

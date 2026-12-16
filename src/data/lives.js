@@ -1,6 +1,10 @@
 // 테스트용 공개 샘플 영상 (Google gtv-videos-bucket 샘플)
 const V = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/'
 
+// 유튜브 쇼츠 테스트 영상
+export const YT = { a: '9UgcqHe9tRY', b: 'pD58YFA_Szs', c: 'HgatbtD7WLc' }
+const ytPoster = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+
 const img = (seed, w = 300, h = 300) => `https://picsum.photos/seed/${seed}/${w}/${h}`
 
 export const CATEGORIES = [
@@ -33,8 +37,8 @@ export const LIVES = [
     event: '10명 추첨 이벤트 진행 중',
     viewers: 421300,
     likes: 18234,
-    video: V + 'ForBiggerJoyrides.mp4',
-    poster: img('live-food-1', 400, 600),
+    youtube: YT.a,
+    poster: ytPoster(YT.a),
     badges: ['빠른배송', '무료배송'],
     products: [
       { id: 'p1', name: '[타임딜] 다이어트 유산균 12주분', original: 789000, price: 319000, image: img('prod-1') },
@@ -51,8 +55,8 @@ export const LIVES = [
     eventIcon: '💰',
     viewers: 320500,
     likes: 9921,
-    video: V + 'ForBiggerBlazes.mp4',
-    poster: img('live-food-2', 400, 600),
+    youtube: YT.b,
+    poster: ytPoster(YT.b),
     badges: ['빠른배송', '무료배송'],
     products: [
       { id: 'p3', name: '[LIVE] 홍삼정 에브리타임 30포', original: 129000, price: 105000, image: img('prod-3') },
@@ -68,8 +72,8 @@ export const LIVES = [
     event: '기본설치 포함',
     viewers: 270800,
     likes: 4410,
-    video: V + 'ForBiggerEscapes.mp4',
-    poster: img('live-life-1', 400, 600),
+    youtube: YT.c,
+    poster: ytPoster(YT.c),
     badges: ['무료배송'],
     note: '설치비 별도',
     products: [
@@ -189,9 +193,9 @@ export const LIVES = [
 
 // 숏클립용 영상
 export const SHORT_CLIPS = [
-  { id: 's1', title: '30초 만에 보는 겨울 패딩 코디', video: V + 'ForBiggerJoyrides.mp4', views: 125000 },
-  { id: 's2', title: '홍삼 하루 한 포 루틴', video: V + 'ForBiggerBlazes.mp4', views: 88000 },
-  { id: 's3', title: '보일러 교체 전 꼭 볼 것', video: V + 'ForBiggerEscapes.mp4', views: 64000 },
+  { id: 's1', title: '쇼츠 영상 #1', youtube: YT.a, views: 125000 },
+  { id: 's2', title: '쇼츠 영상 #2', youtube: YT.b, views: 88000 },
+  { id: 's3', title: '쇼츠 영상 #3', youtube: YT.c, views: 64000 },
   { id: 's4', title: '헤드폰 노캔 비교 테스트', video: V + 'ForBiggerFun.mp4', views: 210000 },
   { id: 's5', title: '연말 메이크업 3분 완성', video: V + 'ForBiggerMeltdowns.mp4', views: 47000 },
   { id: 's6', title: '로봇청소기 문턱 넘기', video: V + 'WeAreGoingOnBullrun.mp4', views: 31000 },

@@ -1,16 +1,17 @@
-import { useRef } from 'react'
+import { useState } from 'react'
 import { SHORT_CLIPS, formatViewers } from '../data/lives.js'
+import Media from '../components/Media.jsx'
 
 function Clip({ clip }) {
-  const ref = useRef(null)
+  const [active, setActive] = useState(false)
   return (
     <div
       className="clip"
-      onMouseEnter={() => ref.current?.play().catch(() => {})}
-      onMouseLeave={() => ref.current?.pause()}
-      onClick={() => (ref.current?.paused ? ref.current.play().catch(() => {}) : ref.current.pause())}
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onClick={() => setActive((v) => !v)}
     >
-      <video ref={ref} src={clip.video + '#t=1'} muted loop playsInline preload="metadata" />
+      <Media src={clip.video && clip.video + '#t=1'} youtube={clip.youtube} active={active} />
       <div className="clip__overlay">
         <p className="clip__title">{clip.title}</p>
         <span className="clip__views">▶ {formatViewers(clip.views)}회</span>
